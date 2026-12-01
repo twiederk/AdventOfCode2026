@@ -49,4 +49,35 @@ class Day01Test {
             mapOf(1 to 3, 2 to 2, 3 to 1)
         )
     }
+
+    @Test
+    fun multiply_ids() {
+        // arrange
+        val data = mapOf(
+            20 to 5,
+            19 to 2,
+            10 to 4,
+            100 to 2,
+            5 to 3,
+            7 to 1,
+        )
+
+        // act
+        val result = Day01().multiplyIds(data)
+
+        // assert
+        assertThat(result).isEqualTo(1000L)
+    }
+
+    @Test
+    fun solve_part1() {
+        // arrange
+        val data = Day01().readData("Day01_TestData.txt")
+
+        // act
+        val result = Day01().part1(data)
+
+        // assert
+        assertThat(result).isEqualTo(186276L)
+    }
 }
