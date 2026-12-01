@@ -51,7 +51,7 @@ class Day01Test {
     }
 
     @Test
-    fun multiply_ids() {
+    fun multiply_highest_ids() {
         // arrange
         val data = mapOf(
             20 to 5,
@@ -63,7 +63,7 @@ class Day01Test {
         )
 
         // act
-        val result = Day01().multiplyIds(data)
+        val result = Day01().multiplyHighestIds(data)
 
         // assert
         assertThat(result).isEqualTo(1000L)
@@ -80,4 +80,36 @@ class Day01Test {
         // assert
         assertThat(result).isEqualTo(186276L)
     }
+
+    @Test
+    fun solve_part2() {
+        // arrange
+        val data = Day01().readData("Day01_TestData.txt")
+
+        // act
+        val result = Day01().part2(data)
+
+        // assert
+        assertThat(result).isEqualTo(193050L)
+    }
+
+    @Test
+    fun multiply_lowest_ids() {
+        // arrange
+        val data = mapOf(
+            20 to 5,
+            19 to 20,
+            10 to 4,
+            100 to 21,
+            5 to 1,
+            7 to 30,
+        )
+
+        // act
+        val result = Day01().multiplyLowestIds(data)
+
+        // assert
+        assertThat(result).isEqualTo(1000L)
+    }
+
 }
